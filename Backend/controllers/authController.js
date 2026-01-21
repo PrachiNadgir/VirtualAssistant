@@ -23,12 +23,12 @@ const SignUp = async (req, res) => {
       password: hashPW
     });
 
-    const token = await gentoken(user._id); // ✅ FIXED
+    const token = await gentoken(user._id); 
 
     res.cookie("token", token, {
       httpOnly: true,
-      sameSite: "lax",
-      secure: false,
+      sameSite: "none",
+      secure: true,
       maxAge: 8 * 24 * 60 * 60 * 1000
     });
 
@@ -63,8 +63,8 @@ const Login = async (req, res) => {
 
     res.cookie("token", token, {
       httpOnly: true,
-      sameSite: "lax",
-      secure: false,
+      sameSite: "none",
+      secure: true,
       maxAge: 8 * 24 * 60 * 60 * 1000
     });
 
