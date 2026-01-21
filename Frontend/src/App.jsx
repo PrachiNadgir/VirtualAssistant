@@ -4,7 +4,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Signin from "./pages/Signin";
 import Signup from "./pages/Signup";
 import HomePage from "./pages/HomePage";
-import Customize from "./pages/customize";
+import Customize from "./pages/Customize";
 import Customize1 from "./pages/Customize1";
 
 
