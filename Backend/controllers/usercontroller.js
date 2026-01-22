@@ -110,10 +110,11 @@ const askToAssistant = async (req, res) => {
         });
 
       case "get-time":
+        const tz = req.body.timezone || "Asia/Kolkata";
         return res.json({
           type,
           userinput: command,
-          response: moment().format("HH:mm A")
+          response: moment().tz(tz).format("hh:mm A")
         });
 
       case "get-day":
