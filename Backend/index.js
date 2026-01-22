@@ -15,7 +15,7 @@ connectDB();
 
 app.use(
   cors({
-    origin: "https://virtual-assistant-ki8z.onrender.com",
+    origin: "https://virtualassistant-3674.onrender.com",
     credentials: true,
   })
 );
