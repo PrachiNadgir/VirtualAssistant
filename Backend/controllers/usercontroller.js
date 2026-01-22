@@ -55,70 +55,107 @@ const updateAssistantImage = async (req, res) => {
 
 
 const askToAssistant = async (req, res) => {
-    try {
-        const { command } = req.body;
-        const user = await userModel.findById(req.userId);
-        user.history.push({ command, date: new Date() });
-        await user.save();
-        const userName = user.name;
-        const assistantName = user.assistantName;
-        
-        const result = await geminiResponse(command, assistantName, userName);
+  try {
+    const { command } = req.body;
 
-        if (!result) {
-            return res.json({
-                type: "general",
-                userinput: command,
-                response: "Sorry, I am having trouble connecting right now."
-            });
-        }
-
-
-        const jsonMatch = result.match(/{[\s\S]*}/);
-        if (!jsonMatch) {
-            return res.status(400).json({ message: "Invalid response format" });
-        }
-        const gemResult = JSON.parse(jsonMatch[0]);
-        const type = gemResult.type;
-        switch (type) {
-            case "get-date":
-                return res.json({
-                    type, userinput: gemResult.userinput, response: `Current date is ${moment().format("YYYY-MM-DD")}`
-                });
-            case "get-time":
-                return res.json({
-                    type, userinput: gemResult.userinput, response: `Current time is ${moment().format("HH:mm:A")}`
-                })
-            case "get-day":
-                return res.json({
-                    type, userinput: gemResult.userinput, response: `Today is ${moment().format("dddd")}`
-                })
-            case "get-month":
-                return res.json({
-                    type, userinput: gemResult.userinput, response: `Current month is ${moment().format("MMMM")}`
-                })
-            case "general":
-            case "google-search":
-            case "youtube-search":
-            case "youtube-play":
-            case "calculator-open":
-            case "instagram-open":
-            case "facebook-open":
-            case "weather-show":
-                return res.json({
-                    type,
-                    userinput: gemResult.userinput,
-                    response: gemResult.response
-                });
-            default:
-                return res.status(400).json({ response: "I did not understand the command" });
-        }
-
-
-    } catch (error) {
-        console.log(error);
-        return res.status(400).json({ message: "ask assistant error" });
+   
+    if (!command || !command.trim()) {
+      return res.status(400).json({ message: "Command required" });
     }
+
+    
+    if (!req.userId) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+
+    const user = await userModel.findById(req.userId);
+    if (!user) {
+      return res.status(401).json({ message: "User not found" });
+    }
+
+
+    if (!Array.isArray(user.history)) {
+      user.history = [];
+    }
+
+   
+    user.history.push({ command, date: new Date() });
+    await user.save();
+
+   
+    const gemResult = await geminiResponse(
+      command,
+      user.assistantName,
+      user.name
+    );
+
+   
+    if (!gemResult) {
+      return res.json({
+        type: "general",
+        userinput: command,
+        response: "Sorry, I am having trouble connecting right now."
+      });
+    }
+
+    const type = gemResult.type;
+
+   
+    switch (type) {
+      case "get-date":
+        return res.json({
+          type,
+          userinput: command,
+          response: moment().format("YYYY-MM-DD")
+        });
+
+      case "get-time":
+        return res.json({
+          type,
+          userinput: command,
+          response: moment().format("HH:mm A")
+        });
+
+      case "get-day":
+        return res.json({
+          type,
+          userinput: command,
+          response: moment().format("dddd")
+        });
+
+      case "get-month":
+        return res.json({
+          type,
+          userinput: command,
+          response: moment().format("MMMM")
+        });
+
+      case "general":
+      case "google-search":
+      case "youtube-search":
+      case "youtube-play":
+      case "calculator-open":
+      case "instagram-open":
+      case "facebook-open":
+      case "weather-show":
+        return res.json({
+          type,
+          userinput: gemResult.userinput || command,
+          response: gemResult.response
+        });
+
+      default:
+        return res.json({
+          type: "general",
+          userinput: command,
+          response: gemResult.response || "I did not understand the command"
+        });
+    }
+
+  } catch (error) {
+    console.error("askToAssistant error:", error);
+    return res.status(500).json({ message: "Server error" });
+  }
 };
 
 module.exports = {
