@@ -75,12 +75,30 @@ const askToAssistant = async (req, res) => {
         }
 
 
-        const jsonMatch = result.match(/{[\s\S]*}/);
-        if (!jsonMatch) {
-            return res.status(400).json({ message: "Invalid response format" });
-        }
-        const gemResult = JSON.parse(jsonMatch[0]);
-        const type = gemResult.type;
+        let gemResult;
+
+try {
+  const jsonMatch = result.match(/{[\s\S]*}/);
+  if (jsonMatch) {
+    gemResult = JSON.parse(jsonMatch[0]);
+  } else {
+    gemResult = {
+      type: "general",
+      userinput: command,
+      response: result
+    };
+  }
+} catch (err) {
+  console.error("JSON parse error:", err);
+  gemResult = {
+    type: "general",
+    userinput: command,
+    response: result
+  };
+}
+
+const type = gemResult.type;
+
         switch (type) {
             case "get-date":
                 return res.json({
