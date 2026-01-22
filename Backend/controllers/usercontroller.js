@@ -117,12 +117,19 @@ const askToAssistant = async (req, res) => {
           response: moment().tz(tz).format("hh:mm A")
         });
 
-      case "get-day":
-        return res.json({
-          type,
-          userinput: command,
-          response: moment().format("dddd")
-        });
+      case "get-day": {
+  const tz = req.body.timezone || "Asia/Kolkata";
+
+  const today = moment().tz(tz);
+  const tomorrow = moment().tz(tz).add(1, "day");
+
+  return res.json({
+    type,
+    userinput: command,
+    response: `Tomorrow is ${tomorrow.format("dddd")}`
+  });
+}
+
 
       case "get-month":
         return res.json({
