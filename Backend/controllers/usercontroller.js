@@ -52,6 +52,8 @@ const updateAssistantImage = async (req, res) => {
         });
     }
 };
+
+
 const askToAssistant = async (req, res) => {
     try {
         const { command } = req.body;
@@ -118,9 +120,6 @@ const askToAssistant = async (req, res) => {
         return res.status(400).json({ message: "ask assistant error" });
     }
 };
-
-
-
 
 module.exports = {
     getCurrentUser,
