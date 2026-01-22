@@ -177,11 +177,7 @@ const askToAssistant = async (req, res) => {
     }
 };
 
-module.exports = {
-    getCurrentUser,
-    updateAssistantImage,
-    askToAssistant
-};
+
 
 
 module.exports = {
