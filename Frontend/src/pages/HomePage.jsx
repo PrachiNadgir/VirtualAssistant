@@ -67,24 +67,37 @@ const HomePage = () => {
      
       const query = encodeURIComponent(userinput || "");
 
-      if (type === "google-search") {
-        window.open(`https://www.google.com/search?q=${query}`, "_blank");
-      }
-      if (type === "youtube-search" || type === "youtube-play") {
-        window.open(`https://www.youtube.com/results?search_query=${query}`, "_blank");
-      }
-      if (type === "calculator-open") {
-        window.open("https://www.online-calculator.com/", "_blank");
-      }
-      if (type === "instagram-open") {
-        window.open("https://www.instagram.com/", "_blank");
-      }
-      if (type === "facebook-open") {
-        window.open("https://www.facebook.com/", "_blank");
-      }
-      if (type === "weather-show") {
-        window.open("https://www.weather.com/", "_blank");
-      }
+if (!actionWindow) return;
+
+if (type === "google-search") {
+  actionWindow.location.href =
+    `https://www.google.com/search?q=${query}`;
+}
+
+else if (type === "youtube-search" || type === "youtube-play") {
+  actionWindow.location.href =
+    `https://www.youtube.com/results?search_query=${query}`;
+}
+
+else if (type === "calculator-open") {
+  actionWindow.location.href =
+    "https://www.online-calculator.com/";
+}
+
+else if (type === "instagram-open") {
+  actionWindow.location.href =
+    "https://www.instagram.com/";
+}
+
+else if (type === "facebook-open") {
+  actionWindow.location.href =
+    "https://www.facebook.com/";
+}
+
+else if (type === "weather-show") {
+  actionWindow.location.href =
+    "https://www.weather.com/";
+}
 
    
 
