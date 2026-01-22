@@ -1,7 +1,7 @@
 const userModel = require("../models/userModel");
 const { uploadOnCloudinary } = require("../config/cloudinary");
 const { geminiResponse } = require("../gemini");
-const moment = require("moment");
+const moment = require("moment-timezone");
 const { response } = require("express");
 
 
