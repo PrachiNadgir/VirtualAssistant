@@ -75,7 +75,7 @@ User input: ${command}
     const jsonMatch = rawText.match(/{[\s\S]*}/);
     if (!jsonMatch) return null;
 
-    return jsonMatch[0];
+    return JSON.parse(jsonMatch[0]); 
 
   } catch (error) {
     console.error(
