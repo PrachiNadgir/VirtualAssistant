@@ -7,6 +7,9 @@ import voicegif2 from "../assets/voicegif2.gif";
 const HomePage = () => {
   const { userData, serverURL } = useContext(userDataContext);
 
+  const timezone =
+    Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
+
   const [userText, setUserText] = useState("");
   const [aiText, setAiText] = useState("");
   const [listening, setListening] = useState(false);
@@ -53,7 +56,9 @@ const HomePage = () => {
 
       const res = await axios.post(
         `${serverURL}/api/user/asktoassistant`,
-        { command },
+        { command,
+         timezone,
+        },
         { withCredentials: true }
       );
 
