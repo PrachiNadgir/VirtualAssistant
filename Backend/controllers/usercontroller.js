@@ -52,64 +52,6 @@ const updateAssistantImage = async (req, res) => {
         });
     }
 };
-
-
-const userModel = require("../models/userModel");
-const { uploadOnCloudinary } = require("../config/cloudinary");
-const { geminiResponse } = require("../gemini");
-const moment = require("moment");
-const { response } = require("express");
-
-
-const getCurrentUser = async (req, res) => {
-    try {
-        const user = await userModel
-            .findById(req.userId)
-            .select("-password");
-
-        if (!user) {
-            return res.status(400).json({ message: "user not found" });
-        }
-
-        return res.status(200).json(user);
-    } catch (error) {
-        return res.status(400).json({ message: "get current user error" });
-    }
-};
-
-
-const updateAssistantImage = async (req, res) => {
-    try {
-        const { assistantName, imageURL } = req.body;
-        let assistantImage = imageURL;
-
-        if (req.file) {
-            assistantImage = await uploadOnCloudinary(req.file.path);
-        }
-
-        const user = await userModel
-            .findByIdAndUpdate(
-                req.userId,
-                {
-                    assistantName,
-                    assistantImage,
-                    assistantConfigured: true
-                },
-                { new: true }
-            )
-            .select("-password");
-
-
-        return res.status(200).json(user);
-    } catch (error) {
-        console.log(error);
-        return res.status(400).json({
-            message: "update assistant image error"
-        });
-    }
-};
-
-
 const askToAssistant = async (req, res) => {
     try {
         const { command } = req.body;
