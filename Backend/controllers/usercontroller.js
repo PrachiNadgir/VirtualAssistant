@@ -63,7 +63,7 @@ const askToAssistant = async (req, res) => {
         const userName = user.name;
         const assistantName = user.assistantName;
         const result = await geminiResponse(command, assistantName, userName);
-        console.log("Gemini key exists:", !!process.env.GEMINI_API_KEY);
+        
 
 
         if (!result) {
