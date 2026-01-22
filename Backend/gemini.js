@@ -2,6 +2,10 @@ const axios = require("axios");
 
 const geminiResponse = async (command, assistantName, userName) => {
   try {
+    if (!process.env.GEMINI_API_KEY) {
+      console.error("GEMINI_API_KEY is missing");
+      return null;
+    }
     const apiURL =
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`;
 
