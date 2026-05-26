@@ -1,44 +1,104 @@
 const axios = require("axios");
 
+const buildAssistantPrompt = (command, assistantName, userName, timezone) => `
+You are a high-level system routing assistant named ${assistantName}, created by ${userName}.
+Current Timezone: ${timezone}.
+
+Your primary job is to extract the user's spoken intent and convert it into a clean web destination or system execution pathway.
+
+⚠️ ABSOLUTE RULES:
+- Respond ONLY with valid JSON.
+- Do NOT wrap the JSON in markdown blocks (like \`\`\`json). No text explanations.
+- If the user wants to "open", "launch", "search", or "go to" something, you MUST resolve the best possible URL for it dynamically.
+- For queries requiring computations or current events (like telling jokes, doing math, or normal chat), handle them under the "general" type.
+
+STRICT JSON OUTPUT FORMAT:
+{
+  "type": "general | open-url",
+  "targetUrl": "<fully qualified URL starting with http:// or https://, OR empty string if type is general>",
+  "response": "<a short, cool assistant phrase acknowledging the action>"
+}
+
+ROUTING EXAMPLES:
+- "open youtube" -> { "type": "open-url", "targetUrl": "https://www.youtube.com", "response": "Opening YouTube right away." }
+- "search for space photography on google" -> { "type": "open-url", "targetUrl": "https://www.google.com/search?q=space%20photography", "response": "Searching Google for space photography." }
+- "play lofi beats on youtube" -> { "type": "open-url", "targetUrl": "https://www.youtube.com/results?search_query=lofi+beats", "response": "Looking up lofi beats on YouTube." }
+- "open github" -> { "type": "open-url", "targetUrl": "https://github.com", "response": "Launching GitHub." }
+- "search stackoverflow for react hooks" -> { "type": "open-url", "targetUrl": "https://stackoverflow.com/search?q=react+hooks", "response": "Checking StackOverflow." }
+- "tell me a joke" -> { "type": "general", "targetUrl": "", "response": "Why don't scientists trust atoms? Because they make up everything!" }
+
+User input: ${command}
+`;
+
+const parseJsonResponse = (rawText) => {
+  if (!rawText) return null;
+
+  const jsonMatch = rawText.match(/{[\s\S]*}/);
+  if (!jsonMatch) return null;
+
+  return JSON.parse(jsonMatch[0]);
+};
+
+const azureOpenAIResponse = async (command, assistantName, userName) => {
+  const endpoint = process.env.AZURE_OPENAI_ENDPOINT;
+  const apiKey = process.env.AZURE_OPENAI_API_KEY;
+  const deployment = process.env.AZURE_OPENAI_DEPLOYMENT;
+  const apiVersion = process.env.AZURE_OPENAI_API_VERSION || "2024-04-01-preview";
+
+  if (!endpoint || !apiKey || !deployment) {
+    return null;
+  }
+
+  try {
+    const baseEndpoint = endpoint.replace(/\/+$/, "");
+    const apiURL = `${baseEndpoint}/openai/deployments/${deployment}/chat/completions?api-version=${apiVersion}`;
+
+    const result = await axios.post(
+      apiURL,
+      {
+        messages: [
+          {
+            role: "system",
+            content: buildAssistantPrompt(command, assistantName, userName)
+          },
+          {
+            role: "user",
+            content: command
+          }
+        ],
+        temperature: 0.9,
+        top_p: 0.95,
+        max_tokens: 300
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+          "api-key": apiKey
+        }
+      }
+    );
+
+    const rawText = result.data?.choices?.[0]?.message?.content;
+    return parseJsonResponse(rawText);
+  } catch (error) {
+    console.error(
+      "Azure OpenAI API Error:",
+      error.response?.data || error.message
+    );
+    return null;
+  }
+};
+
 const geminiResponse = async (command, assistantName, userName) => {
   try {
     if (!process.env.GEMINI_API_KEY) {
       console.error("GEMINI_API_KEY is missing");
-      return null;
+      return azureOpenAIResponse(command, assistantName, userName);
     }
     const apiURL =
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${process.env.GEMINI_API_KEY}`;
 
-    const prompt = `
-You are a virtual voice assistant named ${assistantName}, created by ${userName}.
-
-⚠️ VERY IMPORTANT RULES (MUST FOLLOW):
-- Respond ONLY with valid JSON
-- No markdown, no explanations, no extra text
-- NEVER repeat the same joke
-- If the user asks for "another joke", generate a COMPLETELY NEW joke
-- Do NOT reuse previous answers
-
-STRICT JSON FORMAT ONLY:
-
-{
-  "type": "general | joke | google-search | youtube-search | youtube-play | get-time | get-date | get-day | get-month | calculator-open | instagram-open | facebook-open | weather-show",
-  "userinput": "<clean user input>",
-  "response": "<short spoken reply>"
-}
-
-INTENT RULES:
-- "tell me a joke" → type = joke
-- "another joke", "one more joke" → type = joke (NEW joke only)
-- "open google" → google-search
-- "search xyz on google" → google-search, userinput = xyz
-- "play xyz on youtube" → youtube-play, userinput = xyz
-- time/date/day/month → respective types
-- factual questions → general
-- Remove assistant name from userinput
-
-User input: ${command}
-`;
+    const prompt = buildAssistantPrompt(command, assistantName, userName);
 
     const result = await axios.post(
       apiURL,
@@ -70,19 +130,14 @@ User input: ${command}
     }
 
     const rawText = result.data.candidates[0].content.parts[0].text;
-
-    // 🧼 SAFELY EXTRACT JSON
-    const jsonMatch = rawText.match(/{[\s\S]*}/);
-    if (!jsonMatch) return null;
-
-    return JSON.parse(jsonMatch[0]); 
+    return parseJsonResponse(rawText) || azureOpenAIResponse(command, assistantName, userName);
 
   } catch (error) {
     console.error(
       "Gemini API Error:",
       error.response?.data || error.message
     );
-    return null;
+    return azureOpenAIResponse(command, assistantName, userName);
   }
 };
 

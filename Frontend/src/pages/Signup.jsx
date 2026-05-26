@@ -29,8 +29,8 @@ const Signup = () => {
         { withCredentials: true }
       );
 
-      // setUserData(result.data);
-      navigate("/signin");
+      setUserData(result.data);
+      navigate("/customize");
     } catch (error) {
       setUserData(null);
       seterr(error.response?.data?.message || "Signup failed");

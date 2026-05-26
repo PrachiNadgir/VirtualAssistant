@@ -4,7 +4,8 @@ import axios from "axios";
 export const userDataContext = createContext();
 
 const UserContext = ({ children }) => {
-  const serverURL = "https://virtualassistant-backend-jlu6.onrender.com";
+  const serverURL =
+    import.meta.env.VITE_API_URL || "http://localhost:3000";
 
   const [userData, setUserData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -21,7 +22,7 @@ const UserContext = ({ children }) => {
         withCredentials: true,
       });
       setUserData(res.data);
-    } catch (error) {
+    } catch {
       setUserData(null);
     } finally {
       setLoading(false);

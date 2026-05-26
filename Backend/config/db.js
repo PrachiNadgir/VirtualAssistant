@@ -3,11 +3,18 @@ require("dotenv").config();
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI);
+    const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI;
+    if (!mongoUri) {
+      throw new Error("MONGODB_URI is missing");
+    }
+
+    await mongoose.connect(mongoUri);
     console.log("MongoDB Connected");
   } catch (error) {
     console.error(error.message);
-    process.exit(1);
+    // Do not exit the process during development; allow server to run
+    // and handle DB unavailability gracefully.
+    // Consumers should check mongoose.connection.readyState if needed.
   }
 };
 

@@ -36,13 +36,11 @@ function App() {
     path: "/customize",
     element: userData ? <Customize /> : <Signin />,
   },
-  
  {
     path: "/customize1",
     element:userData? <Customize1/> : <Signin/>
  },
 ]);
-
 
   return <RouterProvider router={router} />;
 }

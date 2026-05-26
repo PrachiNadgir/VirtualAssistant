@@ -30,20 +30,28 @@ const Signin = () => {
       );
 
       setUserData(result.data);
-      setloading(false);
-      setUserData(result.data);
-setloading(false);
-
-if (!result.data.assistantName || !result.data.assistantImage) {
-  navigate("/customize");
-} else {
-  navigate("/");
-}
+      if (!result.data.assistantName || !result.data.assistantImage) {
+        navigate("/customize");
+      } else {
+        navigate("/");
+      }
 
     } catch (error) {
       console.log(error);
       setUserData(null);
-      seterr(error.response?.data?.message || "Signin failed");
+      const status = error.response?.status;
+      const backendMessage = error.response?.data?.message;
+
+      if (status === 400) {
+        seterr(backendMessage || "Invalid email or password");
+      } else if (status === 401) {
+        seterr("Unauthorized. Please sign in again.");
+      } else if (status === 503) {
+        seterr("Authentication service is temporarily unavailable.");
+      } else {
+        seterr(backendMessage || "Signin failed");
+      }
+    } finally {
       setloading(false);
     }
   };
@@ -54,27 +62,27 @@ if (!result.data.assistantName || !result.data.assistantImage) {
       style={{ backgroundImage: `url(${bg})` }}
     >
       <form
-        className="w-[90%] h-[600px] max-w-[500px] bg-[#05020709] backdrop-blur shadow-lg shadow-blue-600 flex flex-col justify-center items-center gap-[20px] px-[20px]"
+        className="w-[90%] h-150 max-w-125 bg-[#05020709] backdrop-blur shadow-lg shadow-blue-600 flex flex-col justify-center items-center gap-5 px-5"
         onSubmit={handleSignin}
       >
-        <h1 className="text-white text-[30px] font-semibold font-serif mb-[30px]">
+        <h1 className="text-white text-[30px] font-semibold font-serif mb-7.5">
           Sign In To <span className="text-blue-600">Virtual Assistant</span>
         </h1>
 
         <input
           type="email"
           placeholder="Email"
-          className="w-full h-[60px] outline-0 border-2 border-white bg-transparent text-white placeholder-gray-400 px-[20px] py-[10px] rounded-full text-[15px]"
+          className="w-full h-15 outline-0 border-2 border-white bg-transparent text-white placeholder-gray-400 px-5 py-2.5 rounded-full text-[15px]"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <div className="w-full h-[60px] relative">
+        <div className="w-full h-15 relative">
           <input
             type={showpassword ? "text" : "password"}
             placeholder="Password"
-            className="w-full h-full outline-0 border-2 border-white bg-transparent text-white placeholder-gray-400 px-[20px] py-[10px] rounded-full text-[15px]"
+            className="w-full h-full outline-0 border-2 border-white bg-transparent text-white placeholder-gray-400 px-5 py-2.5 rounded-full text-[15px]"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -82,12 +90,12 @@ if (!result.data.assistantName || !result.data.assistantImage) {
 
           {!showpassword ? (
             <IoEye
-              className="absolute top-[18px] right-[40px] text-white w-[25px] h-[25px] cursor-pointer"
+              className="absolute top-4.5 right-10 text-white w-6.25 h-6.25 cursor-pointer"
               onClick={() => setshowpassword(true)}
             />
           ) : (
             <IoEyeOff
-              className="absolute top-[18px] right-[40px] text-white w-[25px] h-[25px] cursor-pointer"
+              className="absolute top-4.5 right-10 text-white w-6.25 h-6.25 cursor-pointer"
               onClick={() => setshowpassword(false)}
             />
           )}
@@ -96,7 +104,7 @@ if (!result.data.assistantName || !result.data.assistantImage) {
         {err && <p className="text-red-700 text-[18px]">*{err}</p>}
 
         <button
-          className="min-w-[130px] h-[50px] bg-white rounded-full mt-[20px] text-[19px] font-bold disabled:opacity-60"
+          className="min-w-32.5 h-12.5 bg-white rounded-full mt-5 text-[19px] font-bold disabled:opacity-60"
           disabled={loading}
         >
           {loading ? "Loading..." : "Sign In"}

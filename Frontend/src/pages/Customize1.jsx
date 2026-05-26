@@ -29,7 +29,7 @@ const Customize1 = () => {
       formData.append("assistantName", assistantName);
 
       if (BackendImage) {
-        formData.append("assistantImage", BackendImage); // file key (multer)
+        formData.append("assistantImage", BackendImage);
       } else {
         formData.append("imageURL", selectedImage);
       }

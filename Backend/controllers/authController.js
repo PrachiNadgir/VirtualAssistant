@@ -1,12 +1,28 @@
 const gentoken = require('../config/token');
 const usermodel = require('../models/userModel');
 const bcrypt = require('bcryptjs');
+const mongoose = require('mongoose');
+const localAuthStore = require('../config/localAuthStore');
+
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  secure: process.env.NODE_ENV === "production",
+  maxAge: 8 * 24 * 60 * 60 * 1000
+};
 
 const SignUp = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    const existEmail = await usermodel.findOne({ email });
+    if (!name || !email || !password) {
+      return res.status(400).json({ message: "All fields are required" });
+    }
+
+    const useDatabase = mongoose.connection.readyState === 1;
+    const existEmail = useDatabase
+      ? await usermodel.findOne({ email })
+      : await localAuthStore.findUserByEmail(email);
     if (existEmail) {
       return res.status(400).json({ message: "Email already exists" });
     }
@@ -15,22 +31,17 @@ const SignUp = async (req, res) => {
       return res.status(400).json({ message: "Password must be at least 6 characters" });
     }
 
-    const hashPW = await bcrypt.hash(password, 10);
-
-    const user = await usermodel.create({
-      name,
-      email,
-      password: hashPW
-    });
+    const user = useDatabase
+      ? await usermodel.create({
+          name,
+          email,
+          password: await bcrypt.hash(password, 10)
+        })
+      : await localAuthStore.createUser({ name, email, password });
 
     const token = await gentoken(user._id); 
 
-    res.cookie("token", token, {
-      httpOnly: true,
-      sameSite: "none",
-      secure: true,
-      maxAge: 8 * 24 * 60 * 60 * 1000
-    });
+    res.cookie("token", token, cookieOptions);
 
     res.status(201).json({
       _id: user._id,
@@ -50,7 +61,14 @@ const Login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const user = await usermodel.findOne({ email });
+    if (!email || !password) {
+      return res.status(400).json({ message: "Email and password are required" });
+    }
+
+    const useDatabase = mongoose.connection.readyState === 1;
+    const user = useDatabase
+      ? await usermodel.findOne({ email })
+      : await localAuthStore.findUserByEmail(email);
     if (!user) {
       return res.status(400).json({ message: "Email does not exist" });
     }
@@ -61,12 +79,7 @@ const Login = async (req, res) => {
     }
     const token = await gentoken(user._id); 
 
-    res.cookie("token", token, {
-      httpOnly: true,
-      sameSite: "none",
-      secure: true,
-      maxAge: 8 * 24 * 60 * 60 * 1000
-    });
+    res.cookie("token", token, cookieOptions);
 
     res.status(200).json({
       _id: user._id,
@@ -84,7 +97,7 @@ const Login = async (req, res) => {
 
 
 const LogOut = (req, res) => {
-  res.clearCookie("token");
+  res.clearCookie("token", cookieOptions);
   res.status(200).json({ message: "Logged out successfully" });
 };
 

@@ -1,4 +1,4 @@
-import { useState, useRef, useContext } from "react";
+import { useRef, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { IoArrowBackOutline, IoCloudUploadSharp } from "react-icons/io5";
 import Card from "../Components/Card";
@@ -28,6 +28,7 @@ const Customize = () => {
 
   const handleImage = (e) => {
     const file = e.target.files[0];
+    if (!file) return;
     setBackendImage(file);
     setFrontendImage(URL.createObjectURL(file));
     setSelectedImage("input");
