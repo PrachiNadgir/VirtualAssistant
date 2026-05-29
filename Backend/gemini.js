@@ -1,5 +1,4 @@
 const axios = require("axios");
-const { buildLocalAssistantResponse } = require("./config/localAssistantRouter");
 
 const buildAssistantPrompt = (command, assistantName, userName, timezone) => `
 You are a high-level system routing assistant named ${assistantName}, created by ${userName}.
@@ -10,7 +9,6 @@ Your primary job is to extract the user's spoken intent and convert it into a cl
 ⚠️ ABSOLUTE RULES:
 - Respond ONLY with valid JSON.
 - Do NOT wrap the JSON in markdown blocks (like \`\`\`json). No text explanations.
-- If the user wants to play a song, video, or music (e.g., "play stay by justin bieber", "play coding beats", "play some music"), use the type "youtube-play" and extract only the song/video title into "userinput"
 - If the user wants to "open", "launch", "search", or "go to" something, you MUST resolve the best possible URL for it dynamically.
 - For queries requiring computations or current events (like telling jokes, doing math, or normal chat), handle them under the "general" type.
 
@@ -18,7 +16,6 @@ STRICT JSON OUTPUT FORMAT:
 {
   "type": "general | open-url",
   "targetUrl": "<fully qualified URL starting with http:// or https://, OR empty string if type is general>",
-  "userinput": "<clean song or video name for youtube playback, otherwise empty>",
   "response": "<a short, cool assistant phrase acknowledging the action>"
 }
 
@@ -29,9 +26,6 @@ ROUTING EXAMPLES:
 - "open github" -> { "type": "open-url", "targetUrl": "https://github.com", "response": "Launching GitHub." }
 - "search stackoverflow for react hooks" -> { "type": "open-url", "targetUrl": "https://stackoverflow.com/search?q=react+hooks", "response": "Checking StackOverflow." }
 - "tell me a joke" -> { "type": "general", "targetUrl": "", "response": "Why don't scientists trust atoms? Because they make up everything!" }
-- "play radioactive by imagine dragons" -> { "type": "youtube-play", "targetUrl": "", "userinput": "radioactive imagine dragons", "response": "Playing Radioactive right now." }
-- "play some lofi hip hop" -> { "type": "youtube-play", "targetUrl": "", "userinput": "lofi hip hop", "response": "Putting on some lofi hip hop." }
-- "open google" -> { "type": "open-url", "targetUrl": "https://www.google.com", "userinput": "", "response": "Opening Google." }
 
 User input: ${command}
 `;
@@ -96,22 +90,10 @@ const azureOpenAIResponse = async (command, assistantName, userName) => {
 };
 
 const geminiResponse = async (command, assistantName, userName) => {
-  const timezone = process.env.DEFAULT_TIMEZONE || "Asia/Kolkata";
-  const useMockGemini = process.env.USE_MOCK_GEMINI === "true" && !process.env.GEMINI_API_KEY;
-
-  const resolveFallback = async () => {
-    const azureResult = await azureOpenAIResponse(command, assistantName, userName);
-    return azureResult || buildLocalAssistantResponse(command, timezone);
-  };
-
   try {
-    if (useMockGemini) {
-      return buildLocalAssistantResponse(command, timezone);
-    }
-
     if (!process.env.GEMINI_API_KEY) {
-      console.error("GEMINI_API_KEY is missing. Falling back to local assistant routing.");
-      return buildLocalAssistantResponse(command, timezone);
+      console.error("GEMINI_API_KEY is missing");
+      return azureOpenAIResponse(command, assistantName, userName);
     }
     const apiURL =
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${process.env.GEMINI_API_KEY}`;
@@ -144,18 +126,18 @@ const geminiResponse = async (command, assistantName, userName) => {
       !result.data.candidates ||
       !result.data.candidates.length
     ) {
-      return resolveFallback();
+      return null;
     }
 
     const rawText = result.data.candidates[0].content.parts[0].text;
-    return parseJsonResponse(rawText) || resolveFallback();
+    return parseJsonResponse(rawText) || azureOpenAIResponse(command, assistantName, userName);
 
   } catch (error) {
     console.error(
       "Gemini API Error:",
       error.response?.data || error.message
     );
-    return resolveFallback();
+    return azureOpenAIResponse(command, assistantName, userName);
   }
 };
 

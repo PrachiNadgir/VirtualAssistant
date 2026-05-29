@@ -71,7 +71,7 @@ def init_tts():
         _engine = pyttsx3.init()
         # set a friendly voice rate
         try:
-            _engine.setProperty('rate', 200)
+            _engine.setProperty('rate', 150)
         except Exception:
             pass
     return _engine

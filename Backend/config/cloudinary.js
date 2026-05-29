@@ -13,6 +13,9 @@ const uploadOnCloudinary = async (filePath) => {
         fs.unlinkSync(filePath);
         return result.secure_url;
     } catch (error) {
+        if (fs.existsSync(filePath)) {
+            fs.unlinkSync(filePath);
+        }
         throw error;
     }
 };
