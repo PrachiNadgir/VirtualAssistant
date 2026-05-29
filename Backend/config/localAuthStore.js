@@ -5,6 +5,10 @@ const bcrypt = require('bcryptjs');
 const dataDir = path.join(__dirname, '..', 'data');
 const storePath = path.join(dataDir, 'local-users.json');
 
+function normalizeEmail(email) {
+  return String(email || '').trim().toLowerCase();
+}
+
 async function ensureStore() {
   await fs.mkdir(dataDir, { recursive: true });
   try {
@@ -27,12 +31,21 @@ async function writeUsers(users) {
 
 async function findUserByEmail(email) {
   const users = await readUsers();
-  return users.find((user) => user.email.toLowerCase() === email.toLowerCase()) || null;
+  const normalizedEmail = normalizeEmail(email);
+  if (!normalizedEmail) return null;
+
+  return users.find((user) => normalizeEmail(user.email) === normalizedEmail) || null;
+}
+
+async function findUserById(userId) {
+  const users = await readUsers();
+  return users.find((user) => user._id === userId) || null;
 }
 
 async function createUser({ name, email, password }) {
   const users = await readUsers();
-  const existing = users.find((user) => user.email.toLowerCase() === email.toLowerCase());
+  const normalizedEmail = normalizeEmail(email);
+  const existing = users.find((user) => normalizeEmail(user.email) === normalizedEmail);
   if (existing) {
     const error = new Error('Email already exists');
     error.statusCode = 400;
@@ -43,7 +56,7 @@ async function createUser({ name, email, password }) {
   const user = {
     _id: `local_${Date.now()}_${Math.random().toString(16).slice(2)}`,
     name,
-    email,
+    email: normalizedEmail,
     password: hashPW,
     assistantName: '',
     assistantImage: '',
@@ -72,8 +85,25 @@ async function updateUser(email, patch) {
   return users[index];
 }
 
+async function updateUserById(userId, patch) {
+  const users = await readUsers();
+  const index = users.findIndex((user) => user._id === userId);
+  if (index === -1) return null;
+
+  users[index] = {
+    ...users[index],
+    ...patch,
+    updatedAt: new Date().toISOString(),
+  };
+
+  await writeUsers(users);
+  return users[index];
+}
+
 module.exports = {
   findUserByEmail,
+  findUserById,
   createUser,
   updateUser,
+  updateUserById,
 };

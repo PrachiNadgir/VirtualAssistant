@@ -23,4 +23,21 @@ router.post('/', async (req, res) => {
   }
 });
 
+// POST /api/jarvis/interview - save interview transcript
+router.post('/interview', async (req, res) => {
+  try {
+    const { questions, answers, metadata } = req.body || {};
+    if (!Array.isArray(questions) || !Array.isArray(answers)) {
+      return res.status(400).json({ error: 'questions and answers are required arrays' });
+    }
+
+    const { saveInterview } = require('../controllers/interviewController');
+    const id = await saveInterview({ questions, answers, metadata });
+    res.json({ ok: true, id });
+  } catch (err) {
+    console.error('Interview save error:', err);
+    res.status(500).json({ error: 'failed to save interview' });
+  }
+});
+
 module.exports = router;

@@ -17,16 +17,29 @@ const Customize1 = () => {
     userData?.assistantName || ""
   );
   const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState("");
 
   const navigate = useNavigate();
 
   const handleUpdateAssistant = async () => {
     if (loading) return;
+    setErr("");
+
+    if (!assistantName.trim()) {
+      setErr("Assistant name is required");
+      return;
+    }
+
+    if (!BackendImage && (!selectedImage || selectedImage === "input")) {
+      setErr("Please choose an assistant image before continuing");
+      return;
+    }
+
     setLoading(true);
 
     try {
       const formData = new FormData();
-      formData.append("assistantName", assistantName);
+      formData.append("assistantName", assistantName.trim());
 
       if (BackendImage) {
         formData.append("assistantImage", BackendImage);
@@ -45,6 +58,7 @@ const Customize1 = () => {
       navigate("/");
     } catch (error) {
       console.log(error);
+      setErr(error.response?.data?.message || "Could not update assistant");
       setLoading(false);
     }
   };
@@ -69,6 +83,8 @@ const Customize1 = () => {
         onChange={(e) => setAssistantName(e.target.value)}
         required
       />
+
+      {err && <p className="text-red-400 mt-[10px]">{err}</p>}
 
       {assistantName && (
         <button

@@ -4,6 +4,18 @@ const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 const localAuthStore = require('../config/localAuthStore');
 
+const normalizeEmail = (email) => String(email || '').trim().toLowerCase();
+
+const comparePassword = async (plainPassword, user) => {
+  if (!user || !user.password) return false;
+
+  try {
+    return await bcrypt.compare(plainPassword, user.password);
+  } catch {
+    return false;
+  }
+};
+
 const cookieOptions = {
   httpOnly: true,
   sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
@@ -13,17 +25,21 @@ const cookieOptions = {
 
 const SignUp = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name } = req.body;
+    const email = normalizeEmail(req.body.email);
+    const password = String(req.body.password || '');
 
     if (!name || !email || !password) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
     const useDatabase = mongoose.connection.readyState === 1;
-    const existEmail = useDatabase
-      ? await usermodel.findOne({ email })
-      : await localAuthStore.findUserByEmail(email);
-    if (existEmail) {
+    const [existingDbUser, existingLocalUser] = await Promise.all([
+      useDatabase ? usermodel.findOne({ email }) : Promise.resolve(null),
+      localAuthStore.findUserByEmail(email),
+    ]);
+
+    if (existingDbUser || existingLocalUser) {
       return res.status(400).json({ message: "Email already exists" });
     }
 
@@ -59,35 +75,43 @@ const SignUp = async (req, res) => {
 
 const Login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = normalizeEmail(req.body.email);
+    const password = String(req.body.password || '');
 
     if (!email || !password) {
       return res.status(400).json({ message: "Email and password are required" });
     }
 
     const useDatabase = mongoose.connection.readyState === 1;
-    const user = useDatabase
-      ? await usermodel.findOne({ email })
-      : await localAuthStore.findUserByEmail(email);
-    if (!user) {
-      return res.status(400).json({ message: "Email does not exist" });
-    }
+    const [dbUser, localUser] = await Promise.all([
+      useDatabase ? usermodel.findOne({ email }) : Promise.resolve(null),
+      localAuthStore.findUserByEmail(email),
+    ]);
 
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) {
+    const authenticatedUser =
+      (await comparePassword(password, dbUser))
+        ? dbUser
+        : (await comparePassword(password, localUser))
+          ? localUser
+          : null;
+
+    if (!authenticatedUser) {
+      if (!dbUser && !localUser) {
+        return res.status(400).json({ message: "Email does not exist" });
+      }
       return res.status(400).json({ message: "Incorrect password" });
     }
-    const token = await gentoken(user._id); 
+    const token = await gentoken(authenticatedUser._id); 
 
     res.cookie("token", token, cookieOptions);
 
     res.status(200).json({
-      _id: user._id,
-      name: user.name,
-      email: user.email,
-      assistantName: user.assistantName,
-      assistantImage: user.assistantImage,
-      history: user.history
+      _id: authenticatedUser._id,
+      name: authenticatedUser.name,
+      email: authenticatedUser.email,
+      assistantName: authenticatedUser.assistantName,
+      assistantImage: authenticatedUser.assistantImage,
+      history: authenticatedUser.history
     });
 
   } catch (error) {

@@ -14,6 +14,14 @@ const UserContext = ({ children }) => {
   const [FrontendImage, setFrontendImage] = useState(null);
   const [BackendImage, setBackendImage] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [assistantListeningEnabled, setAssistantListeningEnabled] = useState(true);
+  const [selectedVoice, setSelectedVoice] = useState(() => {
+    try {
+      return localStorage.getItem('jarvis_selected_voice') || null;
+    } catch (e) {
+      return null;
+    }
+  });
 
   
   const handleCurrentUser = async () => {
@@ -33,6 +41,12 @@ const UserContext = ({ children }) => {
     handleCurrentUser();
   }, []);
 
+  useEffect(() => {
+    try {
+      if (selectedVoice) localStorage.setItem('jarvis_selected_voice', selectedVoice);
+    } catch (e) {}
+  }, [selectedVoice]);
+
   return (
     <userDataContext.Provider
       value={{
@@ -49,6 +63,10 @@ const UserContext = ({ children }) => {
         setBackendImage,
         selectedImage,
         setSelectedImage,
+        selectedVoice,
+        setSelectedVoice,
+        assistantListeningEnabled,
+        setAssistantListeningEnabled,
       }}
     >
       {children}
