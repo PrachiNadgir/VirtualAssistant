@@ -1,13 +1,14 @@
 import React, { useState, useContext } from "react";
-import bg from "../assets/authbg.jpg";
+import { motion } from "framer-motion";
 import { IoEye, IoEyeOff } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 import { userDataContext } from "../Context/userContext";
 import axios from "axios";
 
+const MotionForm = motion.form;
+
 const Signup = () => {
   const navigate = useNavigate();
-
   const { serverURL, setUserData } = useContext(userDataContext);
 
   const [showpassword, setshowpassword] = useState(false);
@@ -40,22 +41,22 @@ const Signup = () => {
   };
 
   return (
-    <div
-      className="w-full h-screen bg-cover flex justify-center items-center"
-      style={{ backgroundImage: `url(${bg})` }}
-    >
-      <form
-        className="w-[90%] h-[600px] max-w-[500px] bg-[#05020709] backdrop-blur shadow-lg shadow-blue-600 flex flex-col justify-center items-center gap-[20px] px-[20px]"
+    <div className="auth-shell">
+      <MotionForm
+        initial={{ opacity: 0, y: 18, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        className="auth-card flex flex-col gap-4"
         onSubmit={handleSignup}
       >
-        <h1 className="text-white text-[30px] font-semibold font-serif mb-[30px]">
-          Register to <span className="text-blue-600">Virtual Assistant</span>
-        </h1>
+        <div>
+          <p className="mb-3 text-sm uppercase tracking-[0.16em] text-[#95A3C2]">Operator setup</p>
+          <h1>Create your <span>GOJO</span></h1>
+        </div>
 
         <input
           type="text"
-          placeholder="Enter your name"
-          className="w-full h-[60px] outline-0 border-2 border-white bg-transparent text-white px-[20px] rounded-full"
+          placeholder="Name"
+          className="auth-input"
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -64,51 +65,49 @@ const Signup = () => {
         <input
           type="email"
           placeholder="Email"
-          className="w-full h-[60px] outline-0 border-2 border-white bg-transparent text-white px-[20px] rounded-full"
+          className="auth-input"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <div className="w-full h-[60px] relative">
+        <div className="relative">
           <input
             type={showpassword ? "text" : "password"}
             placeholder="Password"
-            className="w-full h-full outline-0 border-2 border-white bg-transparent text-white px-[20px] rounded-full"
+            className="auth-input pr-14"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
 
-          {!showpassword ? (
-            <IoEye
-              className="absolute top-[18px] right-[40px] text-white w-[25px] h-[25px] cursor-pointer"
-              onClick={() => setshowpassword(true)}
-            />
-          ) : (
-            <IoEyeOff
-              className="absolute top-[18px] right-[40px] text-white w-[25px] h-[25px] cursor-pointer"
-              onClick={() => setshowpassword(false)}
-            />
-          )}
+          <button
+            type="button"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-xl text-white/80"
+            onClick={() => setshowpassword((show) => !show)}
+            aria-label="Toggle password visibility"
+          >
+            {showpassword ? <IoEyeOff /> : <IoEye />}
+          </button>
         </div>
 
-        {err && <p className="text-red-600 text-[16px]">*{err}</p>}
+        {err && <p className="rounded-2xl border border-red-400/20 bg-red-500/10 p-3 text-sm text-red-200">{err}</p>}
 
-        <button
-          className="min-w-[130px] h-[50px] bg-white rounded-full text-[18px] font-bold"
-          disabled={loading}
-        >
-          {loading ? "Loading..." : "Sign Up"}
+        <button className="auth-primary mt-2" disabled={loading}>
+          {loading ? "Creating..." : "Sign Up"}
         </button>
 
-        <p className="text-white cursor-pointer" onClick={() => navigate("/signin")}>
-          Already have an account?{" "}
-          <span className="text-blue-600 font-semibold">Sign In</span>
+        <p className="text-center text-sm text-[#95A3C2]">
+          Already connected?{" "}
+          <button type="button" className="font-semibold text-[#52C6FF]" onClick={() => navigate("/signin")}>
+            Sign in
+          </button>
         </p>
-      </form>
+      </MotionForm>
     </div>
   );
 };
 
 export default Signup;
+
+

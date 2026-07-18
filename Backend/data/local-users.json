@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "_id": "local_1780156285322_79bf2cc2f45338",
+    "name": "prithvi",
+    "email": "prithvirajgavali044@gmail.com",
+    "password": "$2b$10$COadHkSiFzkarKvQx5r/jO87vqoEdEc81clqAW1Xa67fZgJE6VLl2",
+    "assistantName": "",
+    "assistantImage": "",
+    "assistantConfigured": false,
+    "history": [],
+    "createdAt": "2026-05-30T15:51:25.322Z",
+    "updatedAt": "2026-05-30T15:51:25.322Z"
+  }
+]

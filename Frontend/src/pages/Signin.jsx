@@ -1,9 +1,11 @@
 import React, { useState, useContext } from "react";
-import bg from "../assets/authbg.jpg";
+import { motion } from "framer-motion";
 import { IoEye, IoEyeOff } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 import { userDataContext } from "../Context/userContext";
 import axios from "axios";
+
+const MotionForm = motion.form;
 
 const Signin = () => {
   const [showpassword, setshowpassword] = useState(false);
@@ -35,7 +37,6 @@ const Signin = () => {
       } else {
         navigate("/");
       }
-
     } catch (error) {
       console.log(error);
       setUserData(null);
@@ -57,69 +58,64 @@ const Signin = () => {
   };
 
   return (
-    <div
-      className="w-full h-screen bg-cover flex justify-center items-center"
-      style={{ backgroundImage: `url(${bg})` }}
-    >
-      <form
-        className="w-[90%] h-150 max-w-125 bg-[#05020709] backdrop-blur shadow-lg shadow-blue-600 flex flex-col justify-center items-center gap-5 px-5"
+    <div className="auth-shell">
+      <MotionForm
+        initial={{ opacity: 0, y: 18, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        className="auth-card flex flex-col gap-4"
         onSubmit={handleSignin}
       >
-        <h1 className="text-white text-[30px] font-semibold font-serif mb-7.5">
-          Sign In To <span className="text-blue-600">Virtual Assistant</span>
-        </h1>
+        <div>
+          <p className="mb-3 text-sm uppercase tracking-[0.16em] text-[#95A3C2]">GOJO access</p>
+          <h1>Sign in to <span>Voice OS</span></h1>
+        </div>
 
         <input
           type="email"
           placeholder="Email"
-          className="w-full h-15 outline-0 border-2 border-white bg-transparent text-white placeholder-gray-400 px-5 py-2.5 rounded-full text-[15px]"
+          className="auth-input"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <div className="w-full h-15 relative">
+        <div className="relative">
           <input
             type={showpassword ? "text" : "password"}
             placeholder="Password"
-            className="w-full h-full outline-0 border-2 border-white bg-transparent text-white placeholder-gray-400 px-5 py-2.5 rounded-full text-[15px]"
+            className="auth-input pr-14"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
 
-          {!showpassword ? (
-            <IoEye
-              className="absolute top-4.5 right-10 text-white w-6.25 h-6.25 cursor-pointer"
-              onClick={() => setshowpassword(true)}
-            />
-          ) : (
-            <IoEyeOff
-              className="absolute top-4.5 right-10 text-white w-6.25 h-6.25 cursor-pointer"
-              onClick={() => setshowpassword(false)}
-            />
-          )}
+          <button
+            type="button"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-xl text-white/80"
+            onClick={() => setshowpassword((show) => !show)}
+            aria-label="Toggle password visibility"
+          >
+            {showpassword ? <IoEyeOff /> : <IoEye />}
+          </button>
         </div>
 
-        {err && <p className="text-red-700 text-[18px]">*{err}</p>}
+        {err && <p className="rounded-2xl border border-red-400/20 bg-red-500/10 p-3 text-sm text-red-200">{err}</p>}
 
-        <button
-          className="min-w-32.5 h-12.5 bg-white rounded-full mt-5 text-[19px] font-bold disabled:opacity-60"
-          disabled={loading}
-        >
-          {loading ? "Loading..." : "Sign In"}
+        <button className="auth-primary mt-2" disabled={loading}>
+          {loading ? "Connecting..." : "Sign In"}
         </button>
 
-        <p
-          className="text-white cursor-pointer"
-          onClick={() => navigate("/signup")}
-        >
-          Want to create a new account?{" "}
-          <span className="text-blue-600 font-semibold">Sign Up</span>
+        <p className="text-center text-sm text-[#95A3C2]">
+          New operator?{" "}
+          <button type="button" className="font-semibold text-[#52C6FF]" onClick={() => navigate("/signup")}>
+            Create account
+          </button>
         </p>
-      </form>
+      </MotionForm>
     </div>
   );
 };
 
 export default Signin;
+
+

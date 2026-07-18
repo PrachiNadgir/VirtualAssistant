@@ -1,8 +1,12 @@
 import React, { useContext, useState } from "react";
+import { motion } from "framer-motion";
 import { userDataContext } from "../Context/userContext";
 import { IoArrowBackOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+
+const MotionDiv = motion.div;
+const MotionButton = motion.button;
 
 const Customize1 = () => {
   const {
@@ -17,11 +21,13 @@ const Customize1 = () => {
     userData?.assistantName || ""
   );
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const navigate = useNavigate();
 
   const handleUpdateAssistant = async () => {
     if (loading) return;
+    setError("");
     setLoading(true);
 
     try {
@@ -45,42 +51,64 @@ const Customize1 = () => {
       navigate("/");
     } catch (error) {
       console.log(error);
+      if (error.response?.status === 401) {
+        setUserData(null);
+        setError("Your session expired. Please sign in again.");
+        navigate("/signin");
+      } else {
+        setError(error.response?.data?.message || error.response?.data?.detail || "Unable to update assistant.");
+      }
       setLoading(false);
     }
   };
 
   return (
-    <div className="w-full h-[100vh] bg-gradient-to-t from-[black] to-[#531ca4] flex justify-center items-center flex-col p-[20px]">
-      <IoArrowBackOutline
-        className="absolute top-[30px] left-[30px] text-white w-[25px] h-[25px] cursor-pointer"
+    <div className="setup-shell text-white">
+      <button
+        className="absolute left-6 top-6 rounded-2xl border border-white/10 bg-white/5 p-3 text-xl backdrop-blur"
         onClick={() => navigate("/customize")}
-      />
+        aria-label="Back"
+      >
+        <IoArrowBackOutline />
+      </button>
 
-      <h1 className="text-white text-center font-semibold mb-[30px]">
-        Enter your{" "}
-        <span className="text-blue-400 font-bold">Assistant Name</span>
-      </h1>
+      <MotionDiv
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="setup-card flex flex-col items-center gap-5 text-center"
+      >
+        <p className="text-sm uppercase tracking-[0.16em] text-[#95A3C2]">Voice identity</p>
+        <h1>Name your <span>assistant</span></h1>
+        <input
+          type="text"
+          placeholder="Assistant name"
+          className="setup-input"
+          value={assistantName}
+          onChange={(e) => setAssistantName(e.target.value)}
+          required
+        />
 
-      <input
-        type="text"
-        placeholder="Enter your Assistant name"
-        className="w-full max-w-[600px] h-[60px] outline-0 border-2 border-white bg-transparent text-white placeholder-gray-400 px-[20px] py-[10px] rounded-full text-[15px]"
-        value={assistantName}
-        onChange={(e) => setAssistantName(e.target.value)}
-        required
-      />
+        {error && <p className="rounded-2xl border border-red-400/20 bg-red-500/10 p-3 text-sm text-red-200">{error}</p>}
 
-      {assistantName && (
-        <button
-          className="min-w-[200px] h-[50px] bg-white rounded-full mt-[20px] text-[18px] font-bold cursor-pointer disabled:opacity-60"
-          disabled={loading}
-          onClick={handleUpdateAssistant}
-        >
-          {loading ? "Loading..." : "Finally Create Your Assistant"}
-        </button>
-      )}
+        {assistantName && (
+          <MotionButton
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="setup-primary w-full"
+            disabled={loading}
+            onClick={handleUpdateAssistant}
+          >
+            {loading ? "Creating..." : "Launch GOJO"}
+          </MotionButton>
+        )}
+      </MotionDiv>
     </div>
   );
 };
 
 export default Customize1;
+
+
+
+
+

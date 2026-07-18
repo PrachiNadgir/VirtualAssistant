@@ -30,6 +30,25 @@ async function findUserByEmail(email) {
   return users.find((user) => user.email.toLowerCase() === email.toLowerCase()) || null;
 }
 
+async function findUserById(id) {
+  const users = await readUsers();
+  return users.find((user) => user._id === id) || null;
+}
+
+async function updateUserById(id, patch) {
+  const users = await readUsers();
+  const index = users.findIndex((user) => user._id === id);
+  if (index === -1) return null;
+
+  users[index] = {
+    ...users[index],
+    ...patch,
+    updatedAt: new Date().toISOString(),
+  };
+  await writeUsers(users);
+  return users[index];
+}
+
 async function createUser({ name, email, password }) {
   const users = await readUsers();
   const existing = users.find((user) => user.email.toLowerCase() === email.toLowerCase());
@@ -74,6 +93,9 @@ async function updateUser(email, patch) {
 
 module.exports = {
   findUserByEmail,
+  findUserById,
   createUser,
   updateUser,
+  updateUserById,
 };
+

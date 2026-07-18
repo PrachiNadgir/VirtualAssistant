@@ -4,6 +4,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon index.js",
+    "start": "node index.js",
+    "build": "node --check index.js && node --check gemini.js && node --check controllers/authController.js && node --check controllers/usercontroller.js && node --check controllers/jarvisController.js && node --check routes/authRoutes.js && node --check routes/userRoutes.js && node --check routes/jarvisRoutes.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -26,3 +28,4 @@
     "nodemon": "^3.1.11"
   }
 }
+

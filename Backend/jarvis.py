@@ -4,7 +4,10 @@ import time
 import webbrowser
 import random
 import subprocess
+import importlib
+import importlib.util
 from pathlib import Path
+from typing import Optional
 
 try:
     import speech_recognition as sr
@@ -17,7 +20,7 @@ except Exception:
     pyttsx3 = None
 
 try:
-    import wikipedia
+    wikipedia = importlib.import_module("wikipedia") if importlib.util.find_spec("wikipedia") else None
 except Exception:
     wikipedia = None
 
@@ -97,7 +100,7 @@ def listen_once(timeout=5, phrase_time_limit=8):
         except sr.WaitTimeoutError:
             return None
     try:
-        return r.recognize_google(audio)
+        return r.recognize_google(audio)  # type: ignore[attr-defined]
     except Exception:
         return None
 
@@ -167,7 +170,7 @@ def play_music() -> bool:
     return False
 
 
-def take_note(text: str = None) -> bool:
+def take_note(text: Optional[str] = None) -> bool:
     if text is None:
         speak("What would you like me to write down?")
         text = input("Note: ")
