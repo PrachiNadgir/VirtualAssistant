@@ -30,3 +30,4 @@ Notes:
 - The frontend calls the backend at the `serverURL` defined in the frontend `userContext` (`Frontend/src/Context/userContext.jsx`). Ensure that value points to your running backend (e.g., `http://localhost:5000`).
 - Browser speech recognition requires a supported browser (Chromium-based browsers or Safari with Web Speech API). If speech is not supported, a typed input fallback is shown.
 - Keep `GEMINI_API_KEY` secret — do not expose it to clients.
+# AIAssitant
