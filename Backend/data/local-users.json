@@ -9,6 +9,367 @@
     "assistantConfigured": false,
     "history": [],
     "createdAt": "2026-05-30T15:51:25.322Z",
-    "updatedAt": "2026-05-30T15:51:25.322Z"
+    "updatedAt": "2026-07-18T14:46:23.86Z"
+  },
+  {
+    "_id": "local_1784385782553_9e12e134e353b",
+    "name": "prithvi",
+    "email": "prithvirajgavali08@gmail.com",
+    "password": "$2b$10$P5r1hp5Fe.7qhi/vGhXoLeGhiEyW1R8wBiZvOJWiy.zbITSJeJ6Im",
+    "assistantName": "gojo",
+    "assistantImage": "/src/assets/img3.jpg",
+    "assistantConfigured": true,
+    "history": [
+      {
+        "command": "play khat",
+        "date": "2026-07-18T14:43:21.789Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T14:43:49.32Z"
+      },
+      {
+        "command": "turn on YouTube",
+        "date": "2026-07-18T14:44:23.476Z"
+      },
+      {
+        "command": "sign in to",
+        "date": "2026-07-18T14:46:40.399Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T14:47:45.681Z"
+      },
+      {
+        "command": "tell me about Virat Kohli",
+        "date": "2026-07-18T14:48:02.214Z"
+      },
+      {
+        "command": "let me listen to Bad game",
+        "date": "2026-07-18T14:48:25.634Z"
+      },
+      {
+        "command": "password 11 hours",
+        "date": "2026-07-18T14:49:10.178Z"
+      },
+      {
+        "command": "play",
+        "date": "2026-07-18T14:49:32.929Z"
+      },
+      {
+        "command": "bye",
+        "date": "2026-07-18T14:49:37.9Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T14:50:01.127Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T14:52:36.192Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T14:52:45.920Z"
+      },
+      {
+        "command": "Open GitHub",
+        "date": "2026-07-18T14:53:22.597Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T14:53:31.271Z"
+      },
+      {
+        "command": "chutkule",
+        "date": "2026-07-18T14:53:45.313Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T14:54:23.418Z"
+      },
+      {
+        "command": "status",
+        "date": "2026-07-18T14:54:44.127Z"
+      },
+      {
+        "command": "2 Ghanta ka",
+        "date": "2026-07-18T14:55:07.393Z"
+      },
+      {
+        "command": "I wish you could",
+        "date": "2026-07-18T14:56:19.070Z"
+      },
+      {
+        "command": "mummy",
+        "date": "2026-07-18T14:59:57.574Z"
+      },
+      {
+        "command": "Chudi Chudi",
+        "date": "2026-07-18T15:01:35.875Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T15:13:28.530Z"
+      },
+      {
+        "command": "Play music",
+        "date": "2026-07-18T15:24:50.092Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T15:25:12.041Z"
+      },
+      {
+        "command": "can you explain my project",
+        "date": "2026-07-18T15:25:33.952Z"
+      },
+      {
+        "command": "can you play the song Khat",
+        "date": "2026-07-18T15:26:00.064Z"
+      },
+      {
+        "command": "play khat",
+        "date": "2026-07-18T15:26:19.359Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T15:27:02.114Z"
+      },
+      {
+        "command": "ho baba baba What are you doing baby",
+        "date": "2026-07-18T15:27:11.140Z"
+      },
+      {
+        "command": "play dudi dudi dam dam",
+        "date": "2026-07-18T15:27:38.391Z"
+      },
+      {
+        "command": "hello",
+        "date": "2026-07-18T15:28:39.020Z"
+      },
+      {
+        "command": "play dudi dudi",
+        "date": "2026-07-18T15:28:53.872Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T15:29:41.625Z"
+      },
+      {
+        "command": "play song",
+        "date": "2026-07-18T15:31:40.527Z"
+      },
+      {
+        "command": "Open resume",
+        "date": "2026-07-18T15:32:38.195Z"
+      },
+      {
+        "command": "play song duty duty Dum Dum",
+        "date": "2026-07-18T15:33:37.749Z"
+      },
+      {
+        "command": "play ek Mota Hathi",
+        "date": "2026-07-18T15:34:33.506Z"
+      },
+      {
+        "command": "padhta ka camera",
+        "date": "2026-07-18T15:34:54.337Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T15:35:02.226Z"
+      },
+      {
+        "command": "hi",
+        "date": "2026-07-18T15:35:19.575Z"
+      },
+      {
+        "command": "what's up nice to meet you after long time",
+        "date": "2026-07-20T10:40:59.394Z"
+      },
+      {
+        "command": "sing a song",
+        "date": "2026-07-20T10:41:15.027Z"
+      },
+      {
+        "command": "you already of pracharya",
+        "date": "2026-07-20T10:41:33.763Z"
+      },
+      {
+        "command": "play song Ae Dil Hai Mushkil",
+        "date": "2026-07-20T10:41:53.943Z"
+      },
+      {
+        "command": "right now",
+        "date": "2026-07-20T10:42:13.266Z"
+      },
+      {
+        "command": "pause the song",
+        "date": "2026-07-20T10:42:26.752Z"
+      },
+      {
+        "command": "what is capital of Solapur",
+        "date": "2026-07-20T10:42:43.854Z"
+      },
+      {
+        "command": "ishqbaaz serial",
+        "date": "2026-07-20T10:43:21.003Z"
+      },
+      {
+        "command": "tell me about Surat innovations Private Limited",
+        "date": "2026-07-20T10:43:54.782Z"
+      },
+      {
+        "command": "tell me about Shohrat innovations",
+        "date": "2026-07-20T10:44:27.872Z"
+      },
+      {
+        "command": "who is Akshay Rathod",
+        "date": "2026-07-20T10:44:54.676Z"
+      },
+      {
+        "command": "who is Prachi nadgir",
+        "date": "2026-07-20T10:45:24.879Z"
+      },
+      {
+        "command": "who is Sam Ajmal",
+        "date": "2026-07-20T10:45:48.195Z"
+      },
+      {
+        "command": "I mean some ultimate",
+        "date": "2026-07-20T10:46:11.674Z"
+      },
+      {
+        "command": "Who is samarth hatte",
+        "date": "2026-07-20T10:46:27.829Z"
+      },
+      {
+        "command": "family room",
+        "date": "2026-07-20T10:46:45.875Z"
+      },
+      {
+        "command": "who is gojo Shatru",
+        "date": "2026-07-20T10:47:09.636Z"
+      },
+      {
+        "command": "open Instagram",
+        "date": "2026-07-20T10:47:27.059Z"
+      },
+      {
+        "command": "unlock the phone",
+        "date": "2026-07-20T10:47:37.310Z"
+      },
+      {
+        "command": "hello",
+        "date": "2026-07-20T11:39:59.542Z"
+      },
+      {
+        "command": "I am not interested can you take my interview",
+        "date": "2026-07-20T11:40:10.958Z"
+      },
+      {
+        "command": "I want for job",
+        "date": "2026-07-20T11:40:30.254Z"
+      },
+      {
+        "command": "I want for IT sector",
+        "date": "2026-07-20T11:40:49.382Z"
+      },
+      {
+        "command": "interview for software development",
+        "date": "2026-07-20T11:41:18.412Z"
+      },
+      {
+        "command": "I want you to take my interview",
+        "date": "2026-07-20T11:41:47.843Z"
+      },
+      {
+        "command": "take my interview",
+        "date": "2026-07-20T11:47:49.713Z"
+      },
+      {
+        "command": "frontend developer",
+        "date": "2026-07-20T11:48:10.967Z"
+      },
+      {
+        "command": "take my interview on this",
+        "date": "2026-07-20T11:48:39.196Z"
+      },
+      {
+        "command": "on software development",
+        "date": "2026-07-20T11:49:13.915Z"
+      },
+      {
+        "command": "take my interview",
+        "date": "2026-07-20T11:56:22.594Z"
+      },
+      {
+        "command": "Prithviraj Maruti Gauri I am a student at agpit",
+        "date": "2026-07-20T11:56:39.598Z"
+      },
+      {
+        "command": "I am preparing for a job interview can you help me",
+        "date": "2026-07-20T11:56:57.013Z"
+      },
+      {
+        "command": "I am preparing for Infosys and for the software development role take my interview",
+        "date": "2026-07-20T11:57:21.479Z"
+      },
+      {
+        "command": "and I am interested for Infosys because it is a large MNC",
+        "date": "2026-07-20T11:57:46.535Z"
+      },
+      {
+        "command": "ok next question",
+        "date": "2026-07-20T11:58:13.468Z"
+      },
+      {
+        "command": "ok you can ask this question",
+        "date": "2026-07-20T11:58:23.991Z"
+      },
+      {
+        "command": "can you take my interview",
+        "date": "2026-07-20T12:07:48.320Z"
+      },
+      {
+        "command": "for software development",
+        "date": "2026-07-20T12:08:05.278Z"
+      },
+      {
+        "command": "take my interview for python",
+        "date": "2026-07-20T12:08:32.323Z"
+      },
+      {
+        "command": "differ by their brackets",
+        "date": "2026-07-20T12:08:49.957Z"
+      },
+      {
+        "command": "ok next message",
+        "date": "2026-07-20T12:09:23.442Z"
+      },
+      {
+        "command": "take my full Python interview",
+        "date": "2026-07-20T12:09:35.227Z"
+      },
+      {
+        "command": "hello",
+        "date": "2026-07-20T12:15:43.543Z"
+      },
+      {
+        "command": "my interview for python",
+        "date": "2026-07-20T12:15:52.691Z"
+      },
+      {
+        "command": "I want you to take my interview",
+        "date": "2026-07-20T12:16:26.791Z"
+      },
+      {
+        "command": "calling for python",
+        "date": "2026-07-20T12:16:45.142Z"
+      }
+    ],
+    "createdAt": "2026-07-18T14:43:02.553Z",
+    "updatedAt": "2026-07-20T12:16:45.155Z"
   }
 ]

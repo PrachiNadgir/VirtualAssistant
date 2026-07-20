@@ -1,0 +1,8 @@
+{
+  "category": "javascript",
+  "description": "Seed prompts for javascript interview question generation. The AI dynamically generates fresh questions from these topics and must not repeat previous questions.",
+  "topics": [
+    "javascript"
+  ],
+  "questions": []
+}

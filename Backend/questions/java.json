@@ -1,0 +1,8 @@
+{
+  "category": "java",
+  "description": "Seed prompts for java interview question generation. The AI dynamically generates fresh questions from these topics and must not repeat previous questions.",
+  "topics": [
+    "java"
+  ],
+  "questions": []
+}

@@ -97,6 +97,11 @@ const resolveTask = (type, userinput, response) => {
 const MotionAside = motion.aside;
 const MotionDiv = motion.div;
 
+const getApiErrorMessage = (error) => {
+  const data = error.response?.data;
+  return data?.message || data?.error || data?.details || error.message || "Server error";
+};
+
 const HomePage = () => {
   const { userData, serverURL } = useContext(userDataContext);
 
@@ -273,9 +278,12 @@ const HomePage = () => {
         }
       }
     } catch (err) {
-      console.error("API error:", err);
-      pushToast("Server error");
-      speak("Server error.");
+      const message = getApiErrorMessage(err);
+      console.error("API error:", err.response?.data || err.message);
+      setAiText(message);
+      setAiSources([]);
+      pushToast(message);
+      speak(message);
     } finally {
       processingCommandRef.current = false;
       setProcessing(false);

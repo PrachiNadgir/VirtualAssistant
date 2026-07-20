@@ -5,6 +5,7 @@
     "frontend": "npm --prefix Frontend run dev",
     "backend": "npm --prefix Backend run dev",
     "build": "npm --prefix Backend run build && npm --prefix Frontend run build",
-    "lint": "npm --prefix Frontend run lint"
+    "lint": "npm --prefix Frontend run lint",
+    "dev": "node scripts/dev.js"
   }
 }

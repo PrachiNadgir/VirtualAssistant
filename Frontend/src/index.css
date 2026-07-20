@@ -908,3 +908,252 @@ button:disabled {
   background: rgba(82, 198, 255, 0.1);
   border: 1px solid rgba(82, 198, 255, 0.22);
 }
+
+.interview-shell {
+  min-height: 100vh;
+  color: #f7fafc;
+  background: linear-gradient(135deg, #08111f 0%, #101827 48%, #07131a 100%);
+  padding: 18px;
+}
+
+.interview-topbar,
+.answer-actions,
+.report-head,
+.round-row,
+.interview-link {
+  display: flex;
+  align-items: center;
+}
+
+.interview-topbar {
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.interview-topbar strong,
+.interview-topbar span {
+  display: block;
+}
+
+.interview-topbar span,
+.round-row,
+.feedback-panel p,
+.report-panel p {
+  color: #9fb0c8;
+}
+
+.interview-link {
+  gap: 8px;
+  color: #dff7ff;
+  text-decoration: none;
+}
+
+.interview-setup,
+.interview-grid {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+.interview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+}
+
+.interview-panel {
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(10, 18, 31, 0.78);
+  border-radius: 8px;
+  box-shadow: 0 20px 70px rgba(0,0,0,0.28);
+  padding: 22px;
+}
+
+.setup-panel {
+  margin-top: 32px;
+}
+
+.setup-panel h1,
+.question-panel h1 {
+  margin: 0 0 18px;
+  font-size: clamp(28px, 5vw, 54px);
+  line-height: 1.02;
+}
+
+.interview-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.interview-form-grid input,
+.interview-form-grid select,
+.question-panel textarea {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.11);
+  background: rgba(255,255,255,0.055);
+  color: #f7fafc;
+  border-radius: 8px;
+  outline: 0;
+}
+
+.interview-form-grid input,
+.interview-form-grid select {
+  min-height: 50px;
+  padding: 0 14px;
+}
+
+.interview-form-grid option {
+  color: #08111f;
+}
+
+.interview-primary,
+.interview-icon-btn {
+  border: 0;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3fb6a8, #4e8cff);
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.interview-icon-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.11);
+}
+
+.setup-panel .interview-primary {
+  margin-top: 16px;
+}
+
+.round-row {
+  justify-content: space-between;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+.question-panel p {
+  color: #d8e5f5;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.question-panel textarea {
+  min-height: 210px;
+  padding: 14px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.question-panel pre {
+  white-space: pre-wrap;
+  color: #c6f6e6;
+  background: rgba(0,0,0,0.24);
+  border-radius: 8px;
+  padding: 14px;
+  overflow: auto;
+}
+
+.code-meta,
+.mini-list,
+.report-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.code-meta span,
+.mini-list span,
+.report-scores span {
+  border: 1px solid rgba(63,182,168,0.25);
+  background: rgba(63,182,168,0.1);
+  color: #d8fff8;
+  border-radius: 999px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.answer-actions {
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.score-ring {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 30px;
+  font-weight: 900;
+  color: #ffffff;
+  background: conic-gradient(#3fb6a8 70%, rgba(255,255,255,0.1) 0);
+  margin: 12px 0;
+}
+
+.turn-list {
+  display: grid;
+  gap: 10px;
+  max-height: 520px;
+  overflow: auto;
+}
+
+.turn-list article {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 12px;
+  background: rgba(255,255,255,0.04);
+}
+
+.turn-list strong,
+.turn-list p {
+  display: block;
+  font-size: 13px;
+}
+
+.report-panel {
+  grid-column: 1 / -1;
+}
+
+.report-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.report-columns h3 {
+  text-transform: capitalize;
+}
+
+@media print {
+  .interview-topbar,
+  .question-panel,
+  .feedback-panel {
+    display: none;
+  }
+  .interview-shell {
+    background: white;
+    color: black;
+  }
+  .report-panel {
+    box-shadow: none;
+    color: black;
+  }
+}
+
+@media (max-width: 900px) {
+  .interview-grid,
+  .interview-form-grid,
+  .report-columns {
+    grid-template-columns: 1fr;
+  }
+}

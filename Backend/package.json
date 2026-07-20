@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon index.js",
+    "dev": "node index.js",
     "start": "node index.js",
-    "build": "node --check index.js && node --check gemini.js && node --check controllers/authController.js && node --check controllers/usercontroller.js && node --check controllers/jarvisController.js && node --check routes/authRoutes.js && node --check routes/userRoutes.js && node --check routes/jarvisRoutes.js",
+    "build": "node --check index.js && node --check gemini.js && node --check controllers/authController.js && node --check controllers/usercontroller.js && node --check controllers/jarvisController.js && node --check controllers/interviewController.js && node --check services/interviewService.js && node --check data/interviewQuestionBank.js && node --check routes/authRoutes.js && node --check routes/userRoutes.js && node --check routes/jarvisRoutes.js && node --check routes/interviewRoutes.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -22,10 +22,15 @@
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
     "moment": "^2.30.1",
-     "moment-timezone": "^0.6.0",
+    "moment-timezone": "^0.6.0",
+    "mongodb": "^7.5.0",
     "mongoose": "^9.0.2",
     "multer": "^2.0.2",
     "nodemon": "^3.1.11"
+  },
+  "nodemonConfig": {
+    "ignore": [
+      "data/*.json"
+    ]
   }
 }
-

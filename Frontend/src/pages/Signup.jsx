@@ -7,6 +7,18 @@ import axios from "axios";
 
 const MotionForm = motion.form;
 
+const getAuthErrorMessage = (error, fallback) => {
+  const data = error.response?.data;
+
+  if (typeof data?.message === "string") return data.message;
+  if (typeof data?.detail === "string") return data.detail;
+  if (Array.isArray(data?.detail)) {
+    return data.detail.map((item) => item.msg).filter(Boolean).join(", ") || fallback;
+  }
+
+  return fallback;
+};
+
 const Signup = () => {
   const navigate = useNavigate();
   const { serverURL, setUserData } = useContext(userDataContext);
@@ -24,9 +36,10 @@ const Signup = () => {
     setloading(true);
 
     try {
+      const normalizedEmail = email.trim().toLowerCase();
       const result = await axios.post(
         `${serverURL}/api/auth/signup`,
-        { name, email, password },
+        { name: name.trim(), email: normalizedEmail, password },
         { withCredentials: true }
       );
 
@@ -34,7 +47,7 @@ const Signup = () => {
       navigate("/customize");
     } catch (error) {
       setUserData(null);
-      seterr(error.response?.data?.message || "Signup failed");
+      seterr(getAuthErrorMessage(error, "Signup failed"));
     } finally {
       setloading(false);
     }

@@ -1,0 +1,8 @@
+{
+  "category": "dbms",
+  "description": "Seed prompts for dbms interview question generation. The AI dynamically generates fresh questions from these topics and must not repeat previous questions.",
+  "topics": [
+    "dbms"
+  ],
+  "questions": []
+}

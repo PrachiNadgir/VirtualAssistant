@@ -23,6 +23,19 @@ const userSchema = new Schema({
         type: Boolean,
         default: false
     },
+    interviewMode: {
+        type: Boolean,
+        default: false
+    },
+    interviewTranscript: [{
+        role: String,
+        content: String,
+        date: Date
+    }],
+    interviewState: {
+        type: Schema.Types.Mixed,
+        default: null
+    },
 
        history:[{
         command:String,
@@ -32,3 +45,5 @@ const userSchema = new Schema({
  {timestamps : true})
 const userModel = model("User",userSchema)
 module.exports = userModel
+
+

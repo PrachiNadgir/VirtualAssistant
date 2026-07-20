@@ -7,6 +7,18 @@ import axios from "axios";
 
 const MotionForm = motion.form;
 
+const getAuthErrorMessage = (error, fallback) => {
+  const data = error.response?.data;
+
+  if (typeof data?.message === "string") return data.message;
+  if (typeof data?.detail === "string") return data.detail;
+  if (Array.isArray(data?.detail)) {
+    return data.detail.map((item) => item.msg).filter(Boolean).join(", ") || fallback;
+  }
+
+  return fallback;
+};
+
 const Signin = () => {
   const [showpassword, setshowpassword] = useState(false);
   const [email, setEmail] = useState("");
@@ -25,9 +37,10 @@ const Signin = () => {
     setloading(true);
 
     try {
+      const normalizedEmail = email.trim().toLowerCase();
       const result = await axios.post(
         `${serverURL}/api/auth/login`,
-        { email, password },
+        { email: normalizedEmail, password },
         { withCredentials: true }
       );
 
@@ -38,10 +51,9 @@ const Signin = () => {
         navigate("/");
       }
     } catch (error) {
-      console.log(error);
       setUserData(null);
       const status = error.response?.status;
-      const backendMessage = error.response?.data?.message;
+      const backendMessage = getAuthErrorMessage(error, "");
 
       if (status === 400) {
         seterr(backendMessage || "Invalid email or password");

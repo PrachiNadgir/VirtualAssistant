@@ -1,0 +1,8 @@
+{
+  "category": "cloud",
+  "description": "Seed prompts for cloud interview question generation. The AI dynamically generates fresh questions from these topics and must not repeat previous questions.",
+  "topics": [
+    "cloud"
+  ],
+  "questions": []
+}

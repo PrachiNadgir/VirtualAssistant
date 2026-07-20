@@ -1,0 +1,8 @@
+{
+  "category": "git",
+  "description": "Seed prompts for git interview question generation. The AI dynamically generates fresh questions from these topics and must not repeat previous questions.",
+  "topics": [
+    "git"
+  ],
+  "questions": []
+}

@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+const logger = require("../utils/logger");
 
 const getJwtSecret = () => {
   if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
@@ -7,17 +8,15 @@ const getJwtSecret = () => {
 };
 
 const gentoken = (userId) => {
+  logger.info("JWT generation started", { userId });
   try {
-    return jwt.sign(
-      { userId },
-      getJwtSecret(),
-      { expiresIn: "24h" }
-    );
+    const token = jwt.sign({ userId }, getJwtSecret(), { expiresIn: "24h" });
+    logger.info("JWT generation completed", { userId });
+    return token;
   } catch (error) {
-    console.error(error.message);
+    logger.error("JWT generation failed", { userId, error: logger.serializeError(error) });
     return null;
   }
 };
 
 module.exports = gentoken;
-
