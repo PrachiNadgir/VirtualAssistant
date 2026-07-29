@@ -17,9 +17,7 @@ const Customize1 = () => {
     setUserData
   } = useContext(userDataContext);
 
-  const [assistantName, setAssistantName] = useState(
-    userData?.assistantName || ""
-  );
+  const [assistantName, setAssistantName] = useState(userData?.assistantName || "");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -56,7 +54,7 @@ const Customize1 = () => {
         setError("Your session expired. Please sign in again.");
         navigate("/signin");
       } else {
-        setError(error.response?.data?.message || error.response?.data?.detail || "Unable to update assistant.");
+        setError(error.response?.data?.message || error.response?.data?.detail || "Unable to update interviewer.");
       }
       setLoading(false);
     }
@@ -77,11 +75,11 @@ const Customize1 = () => {
         animate={{ opacity: 1, y: 0 }}
         className="setup-card flex flex-col items-center gap-5 text-center"
       >
-        <p className="text-sm uppercase tracking-[0.16em] text-[#95A3C2]">Voice identity</p>
-        <h1>Name your <span>assistant</span></h1>
+        <p className="text-sm uppercase tracking-[0.16em] text-[#95A3C2]">Interviewer identity</p>
+        <h1>Name your <span>interviewer</span></h1>
         <input
           type="text"
-          placeholder="Assistant name"
+          placeholder="Interviewer name"
           className="setup-input"
           value={assistantName}
           onChange={(e) => setAssistantName(e.target.value)}
@@ -98,7 +96,7 @@ const Customize1 = () => {
             disabled={loading}
             onClick={handleUpdateAssistant}
           >
-            {loading ? "Creating..." : "Launch GOJO"}
+            {loading ? "Saving..." : "Launch interview prep"}
           </MotionButton>
         )}
       </MotionDiv>
@@ -107,8 +105,3 @@ const Customize1 = () => {
 };
 
 export default Customize1;
-
-
-
-
-

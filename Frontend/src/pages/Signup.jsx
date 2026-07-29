@@ -62,8 +62,8 @@ const Signup = () => {
         onSubmit={handleSignup}
       >
         <div>
-          <p className="mb-3 text-sm uppercase tracking-[0.16em] text-[#95A3C2]">Operator setup</p>
-          <h1>Create your <span>GOJO</span></h1>
+          <p className="mb-3 text-sm uppercase tracking-[0.16em] text-[#95A3C2]">Interview prep setup</p>
+          <h1>Create your <span>workspace</span></h1>
         </div>
 
         <input
@@ -111,7 +111,7 @@ const Signup = () => {
         </button>
 
         <p className="text-center text-sm text-[#95A3C2]">
-          Already connected?{" "}
+          Already in the room?{" "}
           <button type="button" className="font-semibold text-[#52C6FF]" onClick={() => navigate("/signin")}>
             Sign in
           </button>
@@ -122,5 +122,3 @@ const Signup = () => {
 };
 
 export default Signup;
-
-

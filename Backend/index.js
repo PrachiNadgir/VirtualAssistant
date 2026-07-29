@@ -19,7 +19,6 @@ const authRoutes = require("./routes/authRoutes");
 const jarvisRoutes = require("./routes/jarvisRoutes");
 const interviewRoutes = require("./routes/interviewRoutes");
 
-// Initialize MongoDB connection (robust, retries, and diagnostics inside)
 connectDB()
   .then((ok) => {
     if (!ok && process.env.NODE_ENV === "production") {
@@ -73,7 +72,7 @@ app.use(cookieParser());
 app.use(requestLogger);
 
 app.get("/", (req, res) => {
-  res.status(200).json({ success: true, message: "HI", timestamp: new Date().toISOString() });
+  res.status(200).json({ success: true, message: "AI Interview Preparation Platform API is ready", timestamp: new Date().toISOString() });
 });
 
 app.use("/api/auth", authRoutes);
@@ -98,4 +97,3 @@ process.on("uncaughtException", (error) => {
 app.listen(port, () => {
   logger.info("Server started", { port });
 });
-
