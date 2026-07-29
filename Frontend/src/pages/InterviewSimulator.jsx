@@ -1,7 +1,6 @@
-import React, { useCallback, useContext, useEffect, useRef, useState } from "react";
-import axios from "axios";
-import { FiArrowLeft, FiDownload, FiMic, FiPause, FiPlay, FiSend } from "react-icons/fi";
+import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
+import { FiArrowLeft, FiDownload, FiMic, FiPause, FiPlay, FiSend } from "react-icons/fi";
 import { userDataContext } from "../Context/userContext";
 
 const emptyCandidate = {
@@ -31,35 +30,22 @@ export default function InterviewSimulator() {
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(false);
-  const [listening, setListening] = useState(false);
-  const recognitionRef = useRef(null);
 
-  useEffect(() => {
-    axios.get(`${serverURL}/api/interview/config`).then((res) => setConfig(res.data)).catch(() => {});
+  React.useEffect(() => {
+    fetch(`${serverURL}/api/interview/config`)
+      .then((res) => res.json())
+      .then((data) => setConfig(data))
+      .catch(() => {});
   }, [serverURL]);
 
-  const speak = useCallback((text) => {
-    if (!voiceEnabled || !text || !window.speechSynthesis) return;
+  const speak = (text) => {
+    if (!voiceEnabled || !text || typeof window === "undefined" || !window.speechSynthesis) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "en-IN";
     utterance.rate = 0.98;
     window.speechSynthesis.speak(utterance);
-  }, [voiceEnabled]);
-
-  useEffect(() => {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) return;
-    const recognition = new SpeechRecognition();
-    recognition.lang = "en-US";
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.onstart = () => setListening(true);
-    recognition.onend = () => setListening(false);
-    recognition.onresult = (event) => setAnswer((value) => `${value} ${event.results[0][0].transcript}`.trim());
-    recognitionRef.current = recognition;
-    return () => recognition.stop();
-  }, []);
+  };
 
   const startInterview = async (event) => {
     event.preventDefault();
@@ -68,11 +54,16 @@ export default function InterviewSimulator() {
     setEvaluation(null);
     setTurns([]);
     try {
-      const res = await axios.post(`${serverURL}/api/interview/sessions`, { candidate });
-      setSessionId(res.data.sessionId);
-      setCompanyStyle(res.data.companyStyle);
-      setQuestion(res.data.question);
-      speak(readQuestionText(res.data.question));
+      const res = await fetch(`${serverURL}/api/interview/sessions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ candidate }),
+      });
+      const data = await res.json();
+      setSessionId(data.sessionId);
+      setCompanyStyle(data.companyStyle);
+      setQuestion(data.question);
+      speak(readQuestionText(data.question));
     } finally {
       setLoading(false);
     }
@@ -82,13 +73,18 @@ export default function InterviewSimulator() {
     if (!answer.trim() || !question) return;
     setLoading(true);
     try {
-      const res = await axios.post(`${serverURL}/api/interview/sessions/${sessionId}/answers`, { answer });
-      setTurns((items) => [...items, { question, answer, evaluation: res.data.evaluation }]);
-      setEvaluation(res.data.evaluation);
+      const res = await fetch(`${serverURL}/api/interview/sessions/${sessionId}/answers`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answer }),
+      });
+      const data = await res.json();
+      setTurns((items) => [...items, { question, answer, evaluation: data.evaluation }]);
+      setEvaluation(data.evaluation);
       setAnswer("");
-      setQuestion(res.data.nextQuestion);
-      if (res.data.nextQuestion) speak(readQuestionText(res.data.nextQuestion));
-      if (res.data.completed) await loadReport();
+      setQuestion(data.nextQuestion);
+      if (data.nextQuestion) speak(readQuestionText(data.nextQuestion));
+      if (data.completed) await loadReport();
     } finally {
       setLoading(false);
     }
@@ -96,30 +92,26 @@ export default function InterviewSimulator() {
 
   const loadReport = async () => {
     if (!sessionId) return;
-    const res = await axios.get(`${serverURL}/api/interview/sessions/${sessionId}/report`);
-    setReport(res.data.report);
+    const res = await fetch(`${serverURL}/api/interview/sessions/${sessionId}/report`);
+    const data = await res.json();
+    setReport(data.report);
   };
 
   const printReport = () => window.print();
 
-  const toggleListening = () => {
-    if (!recognitionRef.current) return;
-    if (listening) recognitionRef.current.stop();
-    else recognitionRef.current.start();
-  };
-
   return (
     <div className="interview-shell">
       <header className="interview-topbar">
-        <Link to="/" className="interview-link"><FiArrowLeft /> Assistant</Link>
-        <div><strong>IT Interview Simulator</strong><span>{companyStyle || "Adaptive AI interview"}</span></div>
+        <Link to="/" className="interview-link"><FiArrowLeft /> Platform</Link>
+        <div><strong>AI Interview Simulator</strong><span>{companyStyle || "Adaptive human-centered coaching"}</span></div>
         <button className="interview-icon-btn" onClick={() => setVoiceEnabled((value) => !value)} aria-label="Toggle voice">{voiceEnabled ? <FiPause /> : <FiPlay />}</button>
       </header>
 
       {!sessionId ? (
         <form className="interview-setup" onSubmit={startInterview}>
           <section className="interview-panel setup-panel">
-            <h1>Production IT interview practice</h1>
+            <h1>Practice your next interview with AI coaching</h1>
+            <p className="text-slate-300">Choose your target role, experience level, and challenge style before you begin.</p>
             <div className="interview-form-grid">
               <input required placeholder="Full name" value={candidate.fullName} onChange={(e) => setCandidate({ ...candidate, fullName: e.target.value })} />
               <input required type="email" placeholder="Email" value={candidate.email} onChange={(e) => setCandidate({ ...candidate, email: e.target.value })} />
@@ -131,7 +123,7 @@ export default function InterviewSimulator() {
               <select value={candidate.difficulty} onChange={(e) => setCandidate({ ...candidate, difficulty: e.target.value })}>{config.difficulties.map((item) => <option key={item}>{item}</option>)}</select>
               <select value={candidate.duration} onChange={(e) => setCandidate({ ...candidate, duration: e.target.value })}>{config.durations.map((item) => <option key={item}>{item}</option>)}</select>
             </div>
-            <button className="interview-primary" disabled={loading}>{loading ? "Generating interview..." : "Start interview"}</button>
+            <button className="interview-primary" disabled={loading}>{loading ? "Generating interview..." : "Start mock interview"}</button>
           </section>
         </form>
       ) : (
@@ -146,7 +138,7 @@ export default function InterviewSimulator() {
                 {question.examples && <pre>{JSON.stringify(question.examples, null, 2)}</pre>}
                 {question.starterCode && <pre>{question.starterCode}</pre>}
                 <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Answer as if you are speaking to a senior interviewer..." />
-                <div className="answer-actions"><button onClick={toggleListening} className="interview-icon-btn"><FiMic /> {listening ? "Stop" : "Speak"}</button><button onClick={submitAnswer} disabled={loading || !answer.trim()} className="interview-primary"><FiSend /> Submit answer</button></div>
+                <div className="answer-actions"><button onClick={() => setAnswer((value) => value)} className="interview-icon-btn"><FiMic /> Speak</button><button onClick={submitAnswer} disabled={loading || !answer.trim()} className="interview-primary"><FiSend /> Submit answer</button></div>
               </>
             ) : <button className="interview-primary" onClick={loadReport}>Generate final report</button>}
           </section>

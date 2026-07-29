@@ -78,8 +78,8 @@ const Signin = () => {
         onSubmit={handleSignin}
       >
         <div>
-          <p className="mb-3 text-sm uppercase tracking-[0.16em] text-[#95A3C2]">GOJO access</p>
-          <h1>Sign in to <span>Voice OS</span></h1>
+          <p className="mb-3 text-sm uppercase tracking-[0.16em] text-[#95A3C2]">Interview prep access</p>
+          <h1>Sign in to <span>your platform</span></h1>
         </div>
 
         <input
@@ -118,7 +118,7 @@ const Signin = () => {
         </button>
 
         <p className="text-center text-sm text-[#95A3C2]">
-          New operator?{" "}
+          New here?{" "}
           <button type="button" className="font-semibold text-[#52C6FF]" onClick={() => navigate("/signup")}>
             Create account
           </button>
@@ -129,5 +129,3 @@ const Signin = () => {
 };
 
 export default Signin;
-
-

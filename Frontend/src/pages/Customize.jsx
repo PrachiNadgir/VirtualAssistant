@@ -53,9 +53,9 @@ const Customize = () => {
         className="flex w-full max-w-6xl flex-col items-center gap-8"
       >
         <div className="setup-card text-center">
-          <p className="mb-3 text-sm uppercase tracking-[0.16em] text-[#95A3C2]">Avatar matrix</p>
-          <h1>Choose your <span>assistant form</span></h1>
-          <p className="text-[#95A3C2]">Select a visual identity for the voice interface.</p>
+          <p className="mb-3 text-sm uppercase tracking-[0.16em] text-[#95A3C2]">Interviewer avatar</p>
+          <h1>Choose your <span>interviewer persona</span></h1>
+          <p className="text-[#95A3C2]">Select a visual identity for the mock interview experience.</p>
         </div>
 
         <div className="setup-grid">
@@ -76,7 +76,7 @@ const Customize = () => {
                 <span>Upload</span>
               </div>
             ) : (
-              <img src={FrontendImage} className="h-full w-full object-cover" alt="Uploaded assistant avatar" />
+              <img src={FrontendImage} className="h-full w-full object-cover" alt="Uploaded interviewer avatar" />
             )}
           </MotionButton>
 
@@ -105,5 +105,3 @@ const Customize = () => {
 };
 
 export default Customize;
-
-
